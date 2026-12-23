@@ -23,6 +23,7 @@
     .timeline>div{display:grid;grid-template-columns:130px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid rgba(255,255,255,.32)}.timeline dt{font-size:.7rem;letter-spacing:.12em;color:#c8d3ff}.timeline dd{margin:0;display:grid;grid-template-columns:1fr auto;gap:.45rem 2rem}.timeline dd strong{font-size:1rem}.timeline dd span{grid-row:2;color:#dbe2ff;font-size:.86rem}.timeline time{grid-column:2;grid-row:1;color:#dbe2ff;font-size:.8rem}
     footer{min-height:48vh;padding:7rem 6vw 2.5rem;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--ink)}footer>div>p{margin:0 0 1rem;color:#878b97}footer a{display:inline-flex;border-bottom:2px solid #4b72ff;padding-bottom:.6rem;font-size:clamp(1.45rem,4vw,4.5rem);font-weight:750;letter-spacing:-.04em}.copyright{margin:4rem 0 0;font-size:.68rem;letter-spacing:.12em;color:#686c77}
     @media(max-width:760px){.site-header{padding:1.4rem 1.25rem}nav{gap:1rem;font-size:.68rem}.hero{min-height:900px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:4rem;padding:9rem 1.25rem 5.5rem}.hero-copy{margin-top:auto}.hero-index{width:100%}.scroll-cue{left:1.25rem;bottom:1.5rem}.section{padding:6rem 1.25rem}.section-heading{display:block;margin-bottom:4.5rem}.section-number{margin-bottom:1.5rem}.project{padding-bottom:4rem}.project-grid{grid-template-columns:1fr;gap:2.5rem;margin-top:2.5rem}.scope-note{grid-template-columns:1fr;gap:.35rem}.about{grid-template-columns:1fr}.profile-statement{padding-bottom:3.5rem}.timeline>div{grid-template-columns:1fr;gap:1rem}.timeline dd{grid-template-columns:1fr}.timeline time{grid-column:1;grid-row:3}footer{padding:5rem 1.25rem 2rem}}
+    .project-links{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.8rem}.project-links .project-link{margin-top:0}.project-link:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
   </style>
 </head>
 <body>
@@ -36,10 +37,30 @@
     <section class="projects section" id="projects">
       <div class="section-heading"><p class="section-number">01 / PROJECTS</p><h2>구현으로 증명한<br>프로젝트</h2></div>
       <div class="project-list">
-        <article class="project">
+        <article class="project" id="ghostware">
           <div class="project-topline"><span>01</span><span>2026.08 — 2026.09</span></div>
-          <div class="project-grid"><div class="project-name"><p>UNITY 개발 인턴 · 대화 시스템/UI</p><h3>고스트웨어</h3><div class="tags"><span>Unity</span><span>C#</span><span>Dialogue</span><span>AI Integration</span></div></div>
-          <div class="project-detail"><p class="project-description">유저가 AI 기술을 게임 안에서 경험하도록 제작된 프로젝트로, 기존 AI 기능이 실제 대화 흐름에서 작동하도록 연동했습니다.</p><ul><li>기존 프로젝트 구조를 분석하고 대화 씬 관련 기능 유지보수</li><li>사전 구현된 보이스 클로닝 기능을 대화 씬 흐름에 연동</li><li>게임 상태에 따른 HUD/UI 배치 및 표시 전환 구현</li><li>대화 데이터 기반 캐릭터 대사 출력과 씬 진행 기능 구현</li></ul><p class="scope-note"><strong>기여 범위</strong><span>보이스 클로닝 모듈 자체가 아닌, 기존 기능의 대화 씬 적용과 게임 내 연동을 담당했습니다.</span></p></div></div>
+          <div class="project-grid">
+            <div class="project-name">
+              <p>Unity 개발 인턴 · 게임플레이 및 VFX</p>
+              <h3>고스트웨어</h3>
+              <div class="tags"><span>Unity 6</span><span>C#</span><span>ORK Framework</span><span>Spine</span><span>Unity URP</span><span>SenseVoice</span></div>
+            </div>
+            <div class="project-detail">
+              <p class="project-description">여러 적이 한 플레이어를 상대하고, 음성으로 주문을 시전하는 Unity 팀 프로젝트입니다. 전투 시스템을 구현하고 프로젝트 VFX 대부분의 제작과 Unity 적용을 담당했습니다.</p>
+              <ul>
+                <li><strong>다대일 전투 AI와 FSM</strong> — 플레이어 주변의 8개 접근 위치를 배정하고, 적 유형별 가중치로 동시 공격을 조율했습니다. 공통 C# 상태 머신에서 대기·이동·공격·피격 등 상태 전환을 관리하고, ORK Framework에 공격 선택과 실행을 연결했습니다.</li>
+                <li><strong>보스 전투와 플레이어 조작</strong> — 보스 패턴과 페이즈 전환을 구현하고 공격 예고·Spine 애니메이션·피격 판정의 타이밍을 맞췄습니다. 콤보 입력 버퍼와 공격 중 패링 전환도 구현했습니다.</li>
+                <li><strong>음성 입력과 대화 시스템</strong> — SenseVoice 인식 결과를 전투 스킬에 연결하고, 일반 주문과 전투 상황별 인식 후보를 전환했습니다. 기존 보이스 클로닝 기능을 대화 씬에 연동하고, 대사 데이터에 따른 씬 진행과 HUD 표시를 구현했습니다.</li>
+                <li><strong>VFX 제작과 Unity 적용</strong> — Hugging Face에서 받은 FLUX 3 Klein 모델을 로컬 ComfyUI에 연결하고, Mulberry에서 물결·포말과 바위 표면 텍스처를 제작했습니다. ModernGL로 일부 연출을 검토하고 Unity URP 셰이더와 파티클 프리팹으로 구현해 전투 타이밍에 연결했습니다.</li>
+                <li><strong>플레이테스트 도구와 QA</strong> — Unity에서 실제 피해량과 보스 구간별 소요 시간을 수집하고, Cloudflare Workers와 Google Sheets를 연결해 웹에서 비교할 수 있게 했습니다. 저프레임에서 공격·패링 입력이 누락되는 문제를 재현해 수정하고, 공격 중단 시 판정 정리와 마이크 전환을 검증했습니다.</li>
+              </ul>
+              <div class="project-links">
+                <a class="project-link" href="https://ghostware-portfolio-demo.ghostware-antang-tests.workers.dev/" target="_blank" rel="noopener noreferrer">전투 기록 웹 대시보드 시연판 ↗</a>
+                <a class="project-link" href="https://docs.google.com/spreadsheets/d/1wU67uMNVFUAWRVpzCy8t6Xsd9eOlHv63hVJw4URzfHk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">전투 기록 Google Sheets ↗</a>
+              </div>
+              <p class="scope-note"><strong>시연 데이터</strong><span>웹 대시보드는 보스전 53건과 일반전 677건의 익명 플레이테스트 요약을 보여주는 읽기 전용 시연판입니다.</span></p>
+            </div>
+          </div>
         </article>
         <article class="project">
           <div class="project-topline"><span>02</span><span>2026.03 — 2026.08</span></div>
