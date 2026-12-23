@@ -44,6 +44,7 @@
     .vfx-previews figcaption{padding:.5rem .85rem;font-size:.87rem;font-weight:700}
     .vfx-previews video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#141419}
     @media(max-width:600px){.vfx-previews{grid-template-columns:1fr;gap:.85rem}}
+    #nyomnyom .vfx-previews img{display:block;width:100%;height:auto}
   </style>
 </head>
 <body>
@@ -51,7 +52,7 @@
   <main>
     <section class="hero" id="top">
       <div class="hero-copy"><p class="eyebrow"><span></span>UNITY DEVELOPER · PORTFOLIO</p><h1>기획을 실제<br>플레이로 구현하는<br><em>Unity 개발자.</em></h1><p class="intro">게임의 아이디어가 손에 잡히는 플레이가 될 때까지,<br>핵심 시스템을 설계하고 끝까지 완성합니다.</p></div>
-      <aside class="hero-index"><p>안수민</p><div class="index-grid"><div><strong>02</strong><span>Projects</span></div><div><strong>01</strong><span>Released</span></div></div><div class="stack-line"><span>MAIN STACK</span><b>Unity · C#</b></div></aside>
+      <aside class="hero-index"><p>안수민</p><div class="index-grid"><div><strong>03</strong><span>Projects</span></div><div><strong>01</strong><span>Released</span></div></div><div class="stack-line"><span>MAIN STACK</span><b>Unity · C#</b></div></aside>
       <a class="scroll-cue" href="#projects">↓ 프로젝트 보기</a>
     </section>
     <section class="projects section" id="projects">
@@ -167,8 +168,56 @@
             </div>
           </details>
         </article>
+        <article class="project" id="nyomnyom">
+          <div class="project-topline"><span>02</span><span>2026.10 — 2026.12</span></div>
+          <div class="project-grid">
+            <div class="project-name">
+              <p>게임 QA · 레벨 디자인 · UI 개발</p>
+              <h3>뇸뇸이</h3>
+              <div class="tags"><span>Unity 6</span><span>C#</span><span>Unity URP</span><span>Python</span><span>PowerShell</span></div>
+            </div>
+            <div class="project-detail">
+              <p class="project-description">주변 사물을 먹고 자라면서 더 큰 물체에 도전하는 싱글 플레이 게임입니다. Unity에서 직접 플레이하며 오류를 찾고, UI와 오브젝트 데이터를 수정한 뒤 같은 조건에서 다시 검증했습니다.</p>
+              <ul>
+                <li><strong>게임 QA와 회귀 테스트</strong> — 스테이지마다 같은 물체를 먹어도 반응이 달라지는 문제를 조사했습니다. 21종 127개 데이터에 누락된 효과를 연결하고, 기존 설정이 유지됐는지 비교했습니다.</li>
+                <li><strong>오브젝트 레벨 디자인</strong> — 플레이어가 크기를 보고 다음에 먹을 사물을 가늠할 수 있도록 94종을 성장 단계별로 분류하고 스테이지에 배치했습니다.</li>
+                <li><strong>스테이지 선택 UI</strong> — 지구를 클릭하면 카드가 바로 나타나도록 전환을 수정하고, 카드 등장 시간을 0.55초에서 0.20초로 줄였습니다.</li>
+                <li><strong>컬렉션 UI 검수</strong> — 실제 게임 카탈로그 24페이지를 확인하고, 그림마다 다른 투명 여백을 고려해 이미지 454개가 쓰인 495곳의 표시 크기를 조정했습니다.</li>
+              </ul>
+            </div>
+          </div>
+          <details class="portfolio-detail">
+            <summary>뇸뇸이 전체 포트폴리오</summary>
+            <div class="portfolio-body">
+              <h3>NyomNyom</h3>
+              <p>한 종류의 사물이 여러 스테이지에 등장하고, 먹은 사물은 컬렉션에도 표시됩니다. 그래서 플레이 화면에서 발견한 문제를 씬과 프리팹, 카탈로그까지 따라가며 확인했습니다.</p>
+              <div class="portfolio-table"><table><thead><tr><th scope="col">검증 대상</th><th scope="col">확인 방법과 결과</th></tr></thead><tbody>
+                <tr><td>스테이지 선택</td><td>액자 8개의 이미지 참조를 복구하고 지구 클릭부터 좌우 페이지 이동까지 재검증</td></tr>
+                <tr><td>컬렉션</td><td>Stage 1 배치 227개와 고유 ID 115개를 대조해 카탈로그와 아이콘 누락 0건 확인</td></tr>
+                <tr><td>레벨 배치</td><td>Stage 6 저장 씬을 다시 읽어 배치 286개와 콜라이더 368개 검사, 오류 0건</td></tr>
+              </tbody></table></div>
+              <h4>같은 물체를 먹었는데 왜 반응이 다를까?</h4>
+              <p>햄버거와 풍선처럼 여러 스테이지에서 재사용하는 물체의 효과 연결을 비교했습니다. 같은 종류라도 색상에 따라 효과가 다른 경우가 있어, 물체 ID와 색상으로 원본을 하나로 특정할 수 있을 때만 기존 효과를 연결했습니다.</p>
+              <p>1차로 46건, 2차로 81건을 수정했습니다. 2차 수정본은 저장된 파일을 백업과 대조해 효과 참조와 기존 게임플레이 값을 확인했습니다. 행주와 방석, 노란 버섯 등 원본이 모호한 9건은 따로 기록했습니다.</p>
+              <h4>플레이 중 발견한 UI 오류와 수정</h4>
+              <p>스테이지 선택 화면에서 액자 자리에 흰 사각형이 보였습니다. UI 참조를 따라가 보니 원본 PNG가 일반 텍스처로 임포트돼 있었습니다. Single Sprite로 바꾸고 액자 8개를 다시 연결했습니다. 지구를 클릭해 카드와 배경 흐림이 정상적으로 나타나는지 확인한 뒤 다음 페이지로 이동했다가 돌아오는 동작도 검사했습니다.</p>
+              <div class="vfx-previews">
+                <figure><a href="nyomnyom-select.png"><img loading="lazy" src="nyomnyom-select.png" alt="액자를 복구하고 배경에만 흐림 효과를 적용한 스테이지 선택 화면"></a><figcaption>스테이지 선택 화면 · 액자 복구 후</figcaption></figure>
+                <figure><a href="nyomnyom-levels.png"><img loading="lazy" src="nyomnyom-levels.png" alt="Stage 6 사물을 성장 단계에 따라 나열한 검토 장면"></a><figcaption>Stage 6 · 성장 단계별 오브젝트 크기 비교</figcaption></figure>
+              </div>
+              <h4>오브젝트 레벨 디자인과 모델 적용</h4>
+              <p>Stage 6에서는 사물의 상대 크기를 기준으로 레벨을 정하고 같은 단계 안에서도 종류마다 크기에 차이를 뒀습니다. 모델의 가로·세로·높이 비율을 유지하면서 자식 콜라이더도 함께 조정했습니다. Stage 1과 7에서는 오브젝트를 배치하고, Stage 4와 5에서는 차량과 캠핑 소품 등의 모델을 교체하고 재질을 맞췄습니다.</p>
+              <h4>컬렉션 카드의 여백 맞추기</h4>
+              <p>컬렉션 시안 10페이지에서 테두리에 가까운 항목 59개를 먼저 조정했습니다. 이후 실제 게임에서는 투명한 부분을 제외한 그림의 외곽을 측정했습니다. 중심과 비율을 유지한 채 너비 88, 높이 78 UI 단위 안에 맞추고 같은 이미지에는 동일한 크기를 적용했습니다.</p>
+              <div class="vfx-previews">
+                <figure><a href="nyomnyom-before.png"><img loading="lazy" src="nyomnyom-before.png" alt="Stage 1 첫 페이지의 컬렉션 시안 조정 전"></a><figcaption>컬렉션 시안 · 조정 전</figcaption></figure>
+                <figure><a href="nyomnyom-after.png"><img loading="lazy" src="nyomnyom-after.png" alt="같은 페이지의 그림 크기를 조정한 결과"></a><figcaption>컬렉션 시안 · 1차 조정 후</figcaption></figure>
+              </div>
+            </div>
+          </details>
+        </article>
         <article class="project">
-          <div class="project-topline"><span>02</span><span>2026.03 — 2026.08</span></div>
+          <div class="project-topline"><span>03</span><span>2026.03 — 2026.08</span></div>
           <div class="project-grid"><div class="project-name"><p>메인 프로그래머</p><h3>진주도둑들</h3><div class="tags"><span>Unity</span><span>C#</span><span>FSM</span><span>VFX</span></div></div>
           <div class="project-detail"><p class="project-description">전투부터 웨이브, 연출까지 핵심 플레이 시스템을 구현하고 STOVE Indie 출시까지 완주한 2D 게임입니다.</p><ul><li>이동·공격·사망 상태를 관리하는 FSM 기반 전투 시스템 구현</li><li>적 탐색 및 공격 대상 선택을 위한 타겟팅 시스템 구현</li><li>웨이브 진행과 유닛 소환 등 핵심 게임 시스템 개발</li><li>Animation Event로 공격 모션과 실제 데미지 판정 시점 동기화</li><li>VFX 및 사운드를 게임 로직과 연동</li></ul><a class="project-link" href="https://store.onstove.com/ko/games/104688" target="_blank" rel="noreferrer">STOVE에서 출시작 보기 ↗</a></div></div>
         </article>
