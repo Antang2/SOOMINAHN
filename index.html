@@ -39,14 +39,11 @@
     .portfolio-table th,.portfolio-table td{padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
     .portfolio-table th{background:#e8ecff;color:var(--ink)}
     @media(max-width:600px){.portfolio-table table{min-width:30rem}}
-    .vfx-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0 1.1rem}
-    .vfx-gallery figure{margin:0;border:1px solid var(--line);background:#fff}
-    .vfx-gallery figure:first-child{grid-column:1/-1}
-    .vfx-gallery img{display:block;width:100%;height:auto;background:#14161d}
-    .vfx-gallery figcaption{padding:.65rem .85rem;color:var(--gray);font-size:.87rem}
-    .vfx-animation{margin:0 0 2.75rem}.vfx-animation summary{cursor:pointer;color:var(--blue);font-weight:750}
-    .vfx-animation img{display:block;width:100%;height:auto;max-width:800px;margin:.8rem 0 0;background:#14161d}
-    @media(max-width:600px){.vfx-gallery{grid-template-columns:1fr;gap:.85rem}}
+    .vfx-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0 2.75rem}
+    .vfx-previews figure{margin:0;overflow:hidden;border:1px solid #303037;border-radius:.4rem;background:#1c1c20;color:#fff}
+    .vfx-previews figcaption{padding:.5rem .85rem;font-size:.87rem;font-weight:700}
+    .vfx-previews video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#141419}
+    @media(max-width:600px){.vfx-previews{grid-template-columns:1fr;gap:.85rem}}
   </style>
 </head>
 <body>
@@ -119,24 +116,20 @@
               <li><strong>텍스처 제작과 시안 검토.</strong> 팀 VFX 제작 도구인 멀베리(Mulberry)에서 로컬 ComfyUI를 호출해 물결·포말과 바위 표면 같은 VFX용 텍스처를 생성했습니다. 일부 효과는 ModernGL로 시안을 렌더링해 형태, 움직임과 소멸 타이밍을 검토했습니다.</li>
               <li><strong>Unity 적용.</strong> 검토한 시안을 바탕으로 효과에 맞는 메시·URP 셰이더 또는 파티클 시스템을 구성해 프리팹으로 만들었습니다. 전투 애니메이션과 ORK 이벤트에 연결해 공격 예고, 타격, 회피, 방어 성공 시점에 효과가 재생되도록 조정했습니다.</li></ol>
               <p>플레이 중에는 효과가 캐릭터를 가리는 정도와 전후 표시 순서를 조정하고, 같은 프레임에 시각 효과를 거듭 계산하던 경로를 정리했습니다. 장면 연출에서는 캐릭터 등장, 카메라 전환과 조명 신호를 이벤트 진행에 맞춰 연결했습니다.</p>
-              <div class="vfx-gallery" role="group" aria-label="레이저와 연속 칼날 VFX 캡처">
+              <div class="vfx-previews" role="group" aria-label="Unity VFX 미리보기">
                 <figure>
-                  <a href="./vfx-laser-arena.webp" target="_blank" rel="noopener noreferrer" aria-label="수평 레이저 캡처 크게 보기"><img src="./vfx-laser-arena.webp" width="960" height="540" loading="lazy" decoding="async" alt="붉은 전장에서 보스 앞을 가로지르는 자홍색 수평 레이저"></a>
-                  <figcaption>수평 레이저 · Unity 전투 장면</figcaption>
+                  <figcaption>레이저</figcaption>
+                  <video aria-label="레이저 VFX 미리보기" controls muted loop playsinline preload="none" poster="./vfx-preview-laser.webp">
+                    <source src="./vfx-preview-laser.mp4" type="video/mp4">
+                  </video>
                 </figure>
                 <figure>
-                  <a href="./vfx-blade-sequence.webp" target="_blank" rel="noopener noreferrer" aria-label="연속 칼날 잔상 캡처 크게 보기"><img src="./vfx-blade-sequence.webp" width="1280" height="720" loading="lazy" decoding="async" alt="붉은 칼날 잔상이 여러 방향으로 교차하며 발광하는 모습"></a>
-                  <figcaption>연속 칼날 잔상 · 교차 발광</figcaption>
-                </figure>
-                <figure>
-                  <a href="./vfx-blade-arena.webp" target="_blank" rel="noopener noreferrer" aria-label="연속 칼날 전투 캡처 크게 보기"><img src="./vfx-blade-arena.webp" width="960" height="540" loading="lazy" decoding="async" alt="보스의 여러 칼날이 전장에 공격 궤적을 남기는 모습"></a>
-                  <figcaption>연속 칼날 · Unity 전투 장면</figcaption>
+                  <figcaption>연속 칼날</figcaption>
+                  <video aria-label="연속 칼날 VFX 미리보기" controls muted loop playsinline preload="none" poster="./vfx-preview-blades.webp">
+                    <source src="./vfx-preview-blades.mp4" type="video/mp4">
+                  </video>
                 </figure>
               </div>
-              <details class="vfx-animation">
-                <summary>연속 칼날 실제 전투 GIF 보기</summary>
-                <img src="./vfx-blade-arena.gif" width="720" height="406" loading="lazy" decoding="async" alt="Unity 전투에서 보스의 칼날이 차례로 움직이고 공격 궤적이 남는 장면">
-              </details>
               <h4>5. QA와 회귀 검증</h4>
               <p>Unity Play Mode에서 버그가 발생하는 조건을 재현하고, 로그와 상태 변화를 확인해 원인을 좁혔습니다. 수정 후에는 정상 동작과 함께 입력 중단, 사망, 일시정지처럼 상태가 끊기는 상황도 확인했습니다.</p>
               <div class="portfolio-table"><table><thead><tr><th scope="col">검증 사례</th><th scope="col">확인한 내용</th></tr></thead><tbody><tr><td><strong>낮은 프레임에서 공격·패링 입력 누락</strong></td><td>입력 버퍼에는 키 입력이 들어왔지만 짧은 입력 신호가 ORK에서 읽기 전에 만료되는 문제를 재현했습니다. 프레임 간격에 맞춰 신호를 유지하고 행동이 시작되면 즉시 소비하도록 수정했습니다. 재현 테스트에서 공격과 패링이 실행되는 것을 확인했습니다.</td></tr>
@@ -153,7 +146,7 @@
               <tr><td>사례 1 · 다대일 AI</td><td>같은 전투의 디버그 캡처 또는 구성도</td><td>접근 자리 배정 → 공격 허가 → 공격 실행 → 자리 반환. 화면만으로 구분하기 어려우면 접근 중·대기 중인 적에 짧은 자막을 붙인다.</td></tr>
               <tr><td>사례 2</td><td>실제 음성이 포함된 전투 영상</td><td>주문을 말하는 순간부터 스킬 발동까지 같은 컷에 담고, 외친 문구를 자막으로 표시한다. 캡처가 있으면 마이크 진단 화면을 추가한다.</td></tr>
               <tr><td>사례 3</td><td>Unity 기록 창과 웹 대시보드 화면</td><td>같은 전투를 기준으로 Unity에서 수집한 기록과 웹의 타임라인을 나란히 보여준다. 테스터 이름은 공개용 샘플로 바꾼다.</td></tr>
-              <tr><td>사례 4</td><td>레이저·연속 칼날 이미지와 실제 전투 GIF</td><td>수평 레이저와 칼날 잔상을 정지 이미지로 보고, GIF를 펼쳐 연속 공격이 이어지는 모습을 확인한다.</td></tr>
+              <tr><td>사례 4</td><td>Unity VFX 미리보기 영상</td><td>레이저와 연속 칼날을 개별 영상으로 재생해 효과의 발동과 소멸을 확인한다.</td></tr>
               <tr><td>사례 5</td><td>QA 재현 사례 한 장</td><td>낮은 프레임에서 키 입력이 들어왔지만 행동이 발동하지 않는 상황을 보여주고, 재현 조건 → 원인 → 수정 후 검증 결과를 세 줄로 정리한다.</td></tr></tbody></table></div>
               <p>첫 화면 자막 후보</p>
               <blockquote>여러 적의 접근 위치와 공격 타이밍을 조율하는 다대일 전투 AI</blockquote>
